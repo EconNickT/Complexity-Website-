@@ -7,7 +7,7 @@ import { SITE, SHOW_DRAFTS } from '../lib/content';
 interface Props {
   title: string;            // browser tab + share card title
   description: string;      // search result + share card text
-  section?: 'projects' | 'writings' | 'about';
+  section?: 'product' | 'projects' | 'writings' | 'about';
   image?: string;           // share image path (falls back to the brand card)
   type?: 'website' | 'article';
   published?: Date;
@@ -21,6 +21,7 @@ const shareImage = image && !image.endsWith('.svg') ? image : SITE.defaultShareI
 const shareUrl = new URL(shareImage, SITE.url).href;
 const fullTitle = title === SITE.name ? title : `${title} — ${SITE.name}`;
 const nav = [
+  { href: '/product/', label: 'Product', key: 'product' },
   { href: '/projects/', label: 'Projects', key: 'projects' },
   { href: '/writings/', label: 'Writings', key: 'writings' },
   { href: '/about/', label: 'About', key: 'about' },
