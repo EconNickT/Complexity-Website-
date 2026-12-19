@@ -713,6 +713,197 @@
   }
   .spec-val { font-family: var(--serif); font-size: 1.15rem; line-height: 1.4; color: var(--ink); }
 
+
+  /* ============================================================
+     LABOR CLEARINGHOUSE — one large liquid-glass card
+     Drifting colour fields sit behind the card so the glass has
+     something to refract; a specular sheen follows the cursor.
+     ============================================================ */
+  .lc-section { position: relative; overflow: hidden; }
+  .lc-fields { position: absolute; inset: 0; pointer-events: none; }
+  .lc-fields span {
+    position: absolute; border-radius: 50%;
+    filter: blur(70px);
+    animation: lc-drift 26s ease-in-out infinite alternate;
+  }
+  .lc-fields .f1 { width: 520px; height: 520px; left: 2%;  top: 14%; background: rgba(26,42,68,0.34); }
+  .lc-fields .f2 { width: 460px; height: 460px; right: 4%; top: 4%;  background: rgba(29,58,47,0.30); animation-duration: 31s; animation-delay: -8s; }
+  .lc-fields .f3 { width: 420px; height: 420px; left: 40%; bottom: 0; background: rgba(212,180,122,0.42); animation-duration: 23s; animation-delay: -4s; }
+  .lc-fields .f4 { width: 260px; height: 260px; right: 22%; bottom: 18%; background: rgba(138,106,42,0.26); animation-duration: 19s; animation-delay: -12s; }
+  @keyframes lc-drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(60px, -40px) scale(1.12); }
+    100% { transform: translate(-50px, 30px) scale(0.94); }
+  }
+
+  .liquid {
+    position: relative;
+    border-radius: 28px;
+    padding: 3.4rem 3.4rem 3rem;
+    background: linear-gradient(135deg, rgba(255,254,248,0.56) 0%, rgba(255,254,248,0.22) 55%, rgba(255,254,248,0.40) 100%);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.95),
+      inset 0 -1px 0 rgba(26,42,68,0.10),
+      inset 0 0 40px rgba(255,255,255,0.25),
+      0 40px 90px -40px rgba(16,29,51,0.45),
+      0 10px 30px -14px rgba(16,29,51,0.22);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* specular sheen that tracks the cursor, plus a fixed top-edge highlight */
+  .liquid::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(520px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,0.55), transparent 55%),
+      linear-gradient(180deg, rgba(255,255,255,0.45), transparent 22%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: -1;
+    transition: background-position 0.3s ease;
+  }
+  /* refractive rim: a gradient hairline around the edge */
+  .liquid::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(255,255,255,0.95), rgba(212,180,122,0.55) 35%, rgba(26,42,68,0.22) 65%, rgba(255,255,255,0.8));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .lc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.4rem; align-items: start; }
+  .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+  .lc-kicker {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lc-badge {
+    display: inline-flex; align-items: center; gap: 0.6em;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--paper);
+    background: var(--grad-deep);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(16,29,51,0.6);
+  }
+  .lc-badge i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(212,180,122,0.6);
+    animation: lc-pulse 2.4s ease-out infinite;
+  }
+  .lc-badge b { color: var(--gold); font-weight: 600; }
+  @keyframes lc-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(212,180,122,0.6); }
+    70%  { box-shadow: 0 0 0 9px rgba(212,180,122,0); }
+    100% { box-shadow: 0 0 0 0 rgba(212,180,122,0); }
+  }
+  .liquid h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+    line-height: 1.04; letter-spacing: -0.018em;
+    color: var(--ink);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .liquid h2 em { font-style: italic; font-weight: 400; }
+  .lc-lede {
+    margin-top: 1.4rem;
+    font-size: 1.15rem; line-height: 1.62;
+    color: var(--ink-2);
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+  .lc-pillars { margin-top: 2.2rem; display: grid; gap: 0; border-top: 1px solid rgba(26,42,68,0.14); }
+  .lc-pillar {
+    display: grid; grid-template-columns: 52px 1fr; gap: 1rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid rgba(26,42,68,0.14);
+  }
+  .lc-pillar .n { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); padding-top: 0.35rem; }
+  .lc-pillar h3 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: 1.25rem; line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .lc-pillar h3 em { font-style: italic; font-weight: 400; }
+  .lc-pillar p { font-size: 1rem; line-height: 1.58; color: var(--ink-2); }
+
+  .lc-outcomes { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+  .lc-outcome {
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    background: rgba(255,254,248,0.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(26,42,68,0.08);
+  }
+  .lc-outcome .k {
+    font-family: var(--mono); font-size: 9.5px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lc-outcome .v { margin-top: 0.35rem; font-family: var(--serif); font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+  .lc-outcome .v em { font-style: italic; color: var(--accent-2); }
+
+  .lc-cta { margin-top: 2.2rem; display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+  .lc-cta .btn { border-radius: 999px; }
+  .lc-note { font-family: var(--serif); font-style: italic; font-size: 0.92rem; color: var(--muted); }
+
+  /* the figure: résumé view vs topology view */
+  .lc-fig {
+    position: relative;
+    border-radius: 22px;
+    padding: 1.4rem 1.4rem 1.3rem;
+    background: rgba(255,254,248,0.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(26,42,68,0.09), 0 20px 50px -30px rgba(16,29,51,0.4);
+  }
+  .lc-fig .panel-head { margin-bottom: 1rem; }
+  .lc-case {
+    display: flex; justify-content: space-between; gap: 0.8rem;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lc-case b { display: block; margin-top: 0.25rem; font-family: var(--serif); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .lc-case .arrow { align-self: center; font-family: var(--serif); font-size: 1.2rem; color: var(--negative); }
+  .lc-fig svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0.8rem auto 0.4rem; }
+  .lc-toggle {
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 4px; border-radius: 999px;
+    background: rgba(26,42,68,0.06);
+    box-shadow: inset 0 0 0 1px rgba(26,42,68,0.08);
+  }
+  .lc-toggle button {
+    font-family: var(--sans); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 0.4rem;
+    border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted);
+    cursor: pointer;
+    transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .lc-toggle button[aria-pressed="true"] {
+    background: var(--paper-3); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 4px 12px -6px rgba(16,29,51,0.35);
+  }
+  .lc-verdict { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+  .lc-verdict > div { padding: 0.8rem 0; }
+  .lc-verdict > div + div { padding-left: 0.9rem; border-left: 1px solid var(--rule); }
+  .lc-verdict .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .lc-verdict .v { margin-top: 0.2rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; color: var(--ink); transition: color 0.4s ease; }
+  .lc-verdict .v.bad { color: var(--negative); }
+  .lc-verdict .v.good { color: var(--accent-2); }
+  .lc-figcap { margin-top: 0.6rem; font-family: var(--serif); font-style: italic; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+
   /* ============================================================
      COLOPHON — early access
      ============================================================ */
@@ -767,10 +958,13 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal, .load-in { opacity: 1; transform: none; animation: none; transition: none; }
     .glass, .btn, .contact-row .rarrow, .masthead, .stage::before { transition: none; }
+    .lc-fields span, .lc-badge i { animation: none; }
     html { scroll-behavior: auto; }
   }
 
   @media (max-width: 1100px) {
+    .lc-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+    .lc-fig { max-width: 560px; }
     .cap-list { grid-template-columns: 1fr 1fr; }
     .stages { grid-template-columns: 1fr 1fr; }
     .stage:nth-child(2) { border-right: 0; }
@@ -796,6 +990,10 @@
     .contact-row { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 0.9rem; }
     .contact-row .rval { overflow-wrap: anywhere; }
     .legend { display: none; }
+    .liquid { padding: 2rem 1.4rem 1.8rem; border-radius: 22px; }
+    .lc-outcomes { grid-template-columns: 1fr; }
+    .lc-pillar { grid-template-columns: 36px 1fr; gap: 0.6rem; }
+    .lc-fields span { filter: blur(50px); }
   }
 </style>
 </head>
@@ -808,9 +1006,9 @@
     Complexity Insights
   </a>
   <nav aria-label="Primary">
-    <a href="/product/" class="active" aria-current="page">Product</a>
     <a href="/projects/">Projects</a>
     <a href="/writings/">Writings</a>
+    <a href="/product/" class="active" aria-current="page">Product</a>
     <a href="/about/">About</a>
     <a href="/#contact">Contact</a>
   </nav>
@@ -1126,6 +1324,91 @@
     <div class="spec"><div class="spec-num">№ 05</div><div class="spec-key">Integrations</div><div class="spec-val"><span class="ph">[ERP, procurement and data-warehouse connectors — TBD]</span></div></div>
     <div class="spec"><div class="spec-num">№ 06</div><div class="spec-key">Data &amp; security</div><div class="spec-val"><span class="ph">[How customer data is stored, isolated and protected — TBD]</span></div></div>
     <div class="spec"><div class="spec-num">№ 07</div><div class="spec-key">Pricing</div><div class="spec-val"><span class="ph">[Pilot / subscription model — TBD]</span></div></div>
+  </div>
+</section>
+
+<!-- LABOR CLEARINGHOUSE — one large liquid-glass card -->
+<section class="lc-section" id="clearinghouse">
+  <div class="lc-fields" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span></div>
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="label">Also in the lab</div>
+      <div>
+        <h2>The same network thinking, <em>pointed at the labor market.</em></h2>
+      </div>
+    </div>
+
+    <article class="liquid reveal" id="lcCard">
+      <div class="lc-grid">
+        <div>
+          <div class="lc-top">
+            <span class="lc-kicker">The Labor Clearinghouse</span>
+            <span class="lc-badge"><i aria-hidden="true"></i>Coming <b>Q1 2027</b></span>
+          </div>
+          <h2>Hire the shape of a career, <em>not the words on a résumé.</em></h2>
+          <p class="lc-lede">The Labor Clearinghouse is a résumé-less matching system. It places candidates and roles in a shared high-dimensional space and clears the market on how well they fit, not on which keywords line up. The aim is less friction and better matches: the best attainable wage for the job seeker and the highest productivity for the firm.</p>
+
+          <div class="lc-pillars">
+            <div class="lc-pillar">
+              <span class="n">01</span>
+              <div>
+                <h3>Résumé-less <em>by design.</em></h3>
+                <p>A résumé squeezes a career onto one page of titles and keywords, and then software reads it for even less. The clearinghouse drops the document and works from a far richer picture of what a person can actually do.</p>
+              </div>
+            </div>
+            <div class="lc-pillar">
+              <span class="n">02</span>
+              <div>
+                <h3>Matching in <em>higher dimensions.</em></h3>
+                <p>Every candidate has a profile with a shape, and every role has the shape of its ideal hire. The match compares the topology of one with the topology of the other, so fit is judged on the whole structure, not on boxes ticked.</p>
+              </div>
+            </div>
+            <div class="lc-pillar">
+              <span class="n">03</span>
+              <div>
+                <h3>Built for <em>career changers.</em></h3>
+                <p>Plenty of physics PhDs thrive in quantitative finance, yet a keyword-driven applicant tracking system would filter most of them out before a person ever saw their name. Binary signals such as the right title, degree or buzzword miss adjacent ability. Shape doesn't.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-outcomes">
+            <div class="lc-outcome"><div class="k">For the job seeker</div><div class="v">The <em>best attainable</em> wage</div></div>
+            <div class="lc-outcome"><div class="k">For the firm</div><div class="v">The <em>most productive</em> hire</div></div>
+            <div class="lc-outcome"><div class="k">For the market</div><div class="v"><em>Less friction,</em> fewer mismatches</div></div>
+          </div>
+
+          <div class="lc-cta">
+            <a class="btn btn-solid" href="mailto:Complexityinsights@gmail.com?subject=Labor%20Clearinghouse%20%E2%80%94%20waitlist">Join the waitlist <span class="arr">→</span></a>
+            <span class="lc-note">The method stays under wraps until launch.</span>
+          </div>
+        </div>
+
+        <figure class="lc-fig">
+          <div class="panel-head"><span>Fig. — One candidate, two readings</span><b>Illustrative</b></div>
+          <div class="lc-case">
+            <div>Candidate<b>Physics PhD</b></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div style="text-align:right">Role<b>Quantitative analyst</b></div>
+          </div>
+          <svg id="lcRadar" viewBox="0 0 300 300" role="img" aria-label="A radar shape for the candidate drawn over the role's ideal shape. In the résumé view the candidate collapses to a thin sliver; in the topology view the two shapes largely overlap.">
+            <g id="lcGrid" fill="none" stroke="#bfbaa8" stroke-opacity="0.55" stroke-width="0.8"></g>
+            <polygon id="lcRole" fill="#d4b47a" fill-opacity="0.16" stroke="#8a6a2a" stroke-width="1.4" stroke-dasharray="4 3"></polygon>
+            <polygon id="lcCand" fill="#1a2a44" fill-opacity="0.18" stroke="#1a2a44" stroke-width="1.6" stroke-linejoin="round"></polygon>
+            <g id="lcDots" fill="#1a2a44"></g>
+          </svg>
+          <div class="lc-toggle" role="group" aria-label="Choose how the candidate is read">
+            <button type="button" data-view="resume" aria-pressed="true">Résumé view</button>
+            <button type="button" data-view="topology" aria-pressed="false">Topology view</button>
+          </div>
+          <div class="lc-verdict" aria-live="polite">
+            <div><div class="k">Read by</div><div class="v" id="lcReader">Keyword screen</div></div>
+            <div><div class="k">Outcome</div><div class="v bad" id="lcOutcome">Filtered out</div></div>
+          </div>
+          <figcaption class="lc-figcap"><span style="color:var(--negative)">- - -</span> the role's ideal shape &nbsp;·&nbsp; <span style="color:var(--accent)">▬</span> the candidate. Axes are left unlabeled on purpose, and the real space has far more dimensions than eight.</figcaption>
+        </figure>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1503,6 +1786,75 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   window.addEventListener('resize', resize);
   resize();
+})();
+
+/* ============================================================
+   LABOR CLEARINGHOUSE — liquid sheen + résumé/topology figure
+   ============================================================ */
+(function(){
+  const card = document.getElementById('lcCard');
+  if (card) card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  const svg = document.getElementById('lcRadar');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = 150, R = 118, K = 8;
+  const role     = [0.86, 0.72, 0.92, 0.62, 0.78, 0.82, 0.56, 0.70];
+  const topology = [0.90, 0.78, 0.84, 0.66, 0.70, 0.88, 0.50, 0.62];
+  const resume   = [0.14, 0.10, 0.12, 0.10, 0.94, 0.10, 0.10, 0.62]; /* only a degree and a title survive the page */
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / K; return [C + Math.cos(a) * R * v, C + Math.sin(a) * R * v]; };
+  const pts = vals => vals.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(',')).join(' ');
+
+  const grid = document.getElementById('lcGrid');
+  [0.33, 0.66, 1].forEach(f => { const p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', pts(Array(K).fill(f))); grid.appendChild(p); });
+  for (let i = 0; i < K; i++) { const l = document.createElementNS(NS, 'line'); const [x, y] = pt(i, 1); l.setAttribute('x1', C); l.setAttribute('y1', C); l.setAttribute('x2', x); l.setAttribute('y2', y); grid.appendChild(l); }
+  document.getElementById('lcRole').setAttribute('points', pts(role));
+
+  const cand = document.getElementById('lcCand'), dots = document.getElementById('lcDots');
+  const dotEls = Array.from({ length: K }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 2.6); dots.appendChild(c); return c; });
+  let cur = resume.slice(), raf = 0;
+  function paint(v) {
+    cand.setAttribute('points', pts(v));
+    v.forEach((x, i) => { const [cx, cy] = pt(i, x); dotEls[i].setAttribute('cx', cx); dotEls[i].setAttribute('cy', cy); });
+  }
+  function go(target) {
+    cancelAnimationFrame(raf);
+    if (reduceMotion) { cur = target.slice(); paint(cur); return; }
+    const from = cur.slice(), t0 = performance.now(), dur = 900;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+      cur = from.map((f, i) => f + (target[i] - f) * e);
+      paint(cur);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  paint(cur);
+
+  const reader = document.getElementById('lcReader'), outcome = document.getElementById('lcOutcome');
+  const buttons = svg.parentElement.querySelectorAll('.lc-toggle button');
+  let userChose = false;
+  function setView(view) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    const topo = view === 'topology';
+    reader.textContent = topo ? 'The clearinghouse' : 'Keyword screen';
+    outcome.textContent = topo ? 'Strong fit' : 'Filtered out';
+    outcome.className = 'v ' + (topo ? 'good' : 'bad');
+    go(topo ? topology : resume);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); userChose = true; }));
+
+  /* first time the figure scrolls into view, play résumé → topology once */
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(en => {
+      if (en[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (!userChose) setView('topology'); }, 1400); }
+    }, { threshold: 0.6 });
+    io.observe(svg);
+  }
 })();
 
 /* ============================================================
