@@ -3,8 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Pages that must never be listed in the sitemap, even if they exist.
-// '/products/' is excluded while its copy is still placeholder — remove it when final.
-const SITEMAP_EXCLUDE = ['banking-deserts', 'example-network-analysis', '/products/'];
+const SITEMAP_EXCLUDE = ['banking-deserts', 'example-network-analysis'];
 
 export default defineConfig({
   site: 'https://complexityinsights.com',
