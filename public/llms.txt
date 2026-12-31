@@ -19,7 +19,7 @@ The research covers market simulation, supply-chain and exposure networks, syste
 
 ## Founder
 
-Nicholas Thomas — economist (B.S. Economics, Penn State University, 2025), Washington, DC metro area. Core stack: Python · R · Stata · Julia · SQL · NetworkX.
+Nicholas Thomas — economist (B.S. Economics, Penn State University, 2025), Washington, DC metro area. Core stack: Python · R · Stata · Julia · SQL · NetworkX. Open to full-time roles in economic research, data analysis, and financial modeling.
 
 - [Personal site](https://nicholas-thomas.com)
 - [LinkedIn](https://www.linkedin.com/in/thomasnicholasa/)
